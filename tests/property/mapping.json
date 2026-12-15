@@ -1,0 +1,69 @@
+{
+ "repo": "mkdocs-rtd",
+ "tests": [],
+ "commits": [
+  {
+   "sha": "5b3c3475b7df650ac8b74dae0b23e5eda1a93b7a",
+   "date": "2024-04-15",
+   "subject": "ci: fix permission issue",
+   "module": ".github/workflows/docs.yml",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow permission only - no package runtime code"
+  },
+  {
+   "sha": "490f4e9de010c44a5b322cf2224c6db6e4ad950c",
+   "date": "2024-04-15",
+   "subject": "ci: fix docs not built",
+   "module": ".github/workflows/docs.yml",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI docs build workflow only - no package runtime code"
+  },
+  {
+   "sha": "c685d125c350773f62653c7857d0bf92a9058ccc",
+   "date": "2024-04-15",
+   "subject": "deps: fix versions of pymdown-extensions",
+   "module": "poetry.lock, pyproject.toml",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency pin (pymdown-extensions) + poetry.lock only - no repository code"
+  },
+  {
+   "sha": "6ef11b992de9c3ebea8213234929467d1d5bcc7b",
+   "date": "2023-10-16",
+   "subject": "Fix when no items in navbar is active",
+   "module": "rtd/js/theme.js",
+   "kind": "noncode",
+   "test": null,
+   "reason": "browser DOM behaviour of MkDocs theme JavaScript (rtd/js/theme.js); repo has no JavaScript test harness and this cannot be exercised offline in pytest"
+  },
+  {
+   "sha": "2052b2c04327200a3b48b965f4c68a35c16b7b10",
+   "date": "2023-09-30",
+   "subject": "Fix when no items in navbar is active",
+   "module": "rtd/js/theme_extra.js",
+   "kind": "noncode",
+   "test": null,
+   "reason": "browser DOM behaviour of MkDocs theme JavaScript (rtd/js/theme_extra.js); repo has no JavaScript test harness and this cannot be exercised offline in pytest"
+  },
+  {
+   "sha": "552214dd9f538e54a4c01eea876f84f82338253d",
+   "date": "2023-09-18",
+   "subject": "Fix scrolling to current nav item",
+   "module": "rtd/js/theme_extra.js",
+   "kind": "noncode",
+   "test": null,
+   "reason": "browser DOM scrolling behaviour of MkDocs theme JavaScript (rtd/js/theme_extra.js); repo has no JavaScript test harness and this cannot be exercised offline in pytest"
+  },
+  {
+   "sha": "ad6f12b0c8a0908a684660c8e251e492dd80b07e",
+   "date": "2023-09-14",
+   "subject": "Fix CI",
+   "module": ".github/workflows/ci.yml",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only - no package runtime code"
+  }
+ ]
+}
