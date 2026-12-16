@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Invariants - mkdocs-rtd</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Invariants";
+        var mkdocs_page_input_path = "invariants.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.configure({ ignoreUnescapedHTML: true }); hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> mkdocs-rtd
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="nav-scrollable-wrapper">
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../introduction/">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Geting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../CHANGELOG/">Change log</a>
+                </li>
+              </ul>
+      </div>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">mkdocs-rtd</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Invariants</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/pwwang/mkdocs-rtd/blob/master/docs/invariants.md">Edit on pwwang/mkdocs-rtd</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="implicit-invariants-mkdocs-rtd">Implicit invariants — <code>mkdocs-rtd</code><a class="headerlink" href="#implicit-invariants-mkdocs-rtd" title="Permanent link">&para;</a></h2>
+<p>Scope: <code>mkdocs-rtd</code> is a static MkDocs theme distribution (HTML/CSS/JS assets + zero-line Python package). There is no Python runtime logic to break; the invariants are packaging/entry-point contracts.</p>
+<p>Status legend: <strong>proven</strong> = step-by-step argument from cited lines (plus tests where noted); <strong>argued-only</strong> = argued from cited lines and/or a bounded hypothesis search, not a proof; <strong>counterexample found</strong> = minimized failing case saved as an <code>xfail</code> test in <code>tests/test_invariants.py</code>; <strong>unverified</strong> = not established.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Invariant</th>
+<th>Location</th>
+<th>Status</th>
+<th>Opt-relevant</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INV-1</td>
+<td>The distribution exposes the <code>rtd</code> MkDocs theme through the <code>mkdocs.themes</code> entry point <code>rtd = rtd</code></td>
+<td><code>pyproject.toml:24-25</code></td>
+<td>argued-only</td>
+<td>No</td>
+<td>Argument: <code>[tool.poetry.plugins."mkdocs.themes"] rtd = "rtd"</code>; MkDocs resolves theme templates from the <code>rtd</code> package directory. Version single source <code>version = "0.0.15"</code> at pyproject.toml:3. Not executed here because no test suite; verified by reading pyproject and <code>git ls-files</code> (theme files <code>rtd/base.html</code>, <code>rtd/404.html</code>, css/js present).</td>
+</tr>
+<tr>
+<td>INV-2</td>
+<td>The built wheel includes the non-Python theme assets under <code>rtd/</code> (templates/css/js/fonts), not just <code>rtd/__init__.py</code></td>
+<td><code>pyproject.toml:8, 27-29; rtd/ directory</code></td>
+<td>argued-only</td>
+<td>No</td>
+<td>Argument: <code>packages = [{include = 'rtd'}]</code> (pyproject.toml:8) with poetry-core build backend (27-29); poetry-core includes package data under the included package directory. Not built/installed in this pass — status argued-only. <code>rtd/__init__.py</code> is empty (0 bytes) so importing the package has no side effects.</td>
+</tr>
+<tr>
+<td>INV-3</td>
+<td>The theme's asset references in <code>rtd/base.html</code>/<code>404.html</code> resolve to files present in the package (no dangling local asset paths)</td>
+<td><code>rtd/*.html; rtd/css/**</code></td>
+<td>unverified</td>
+<td>No</td>
+<td>Not checked exhaustively: HTML/CSS asset references were not scanned for missing files in this pass. Listed honestly as unverified; would be a cheap CI check.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="details">Details<a class="headerlink" href="#details" title="Permanent link">&para;</a></h3>
+<h4 id="inv-1">INV-1<a class="headerlink" href="#inv-1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: The distribution exposes the <code>rtd</code> MkDocs theme through the <code>mkdocs.themes</code> entry point <code>rtd = rtd</code></li>
+<li>Location: <code>pyproject.toml:24-25</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: <code>[tool.poetry.plugins."mkdocs.themes"] rtd = "rtd"</code>; MkDocs resolves theme templates from the <code>rtd</code> package directory. Version single source <code>version = "0.0.15"</code> at pyproject.toml:3. Not executed here because no test suite; verified by reading pyproject and <code>git ls-files</code> (theme files <code>rtd/base.html</code>, <code>rtd/404.html</code>, css/js present).</li>
+</ul>
+<h4 id="inv-2">INV-2<a class="headerlink" href="#inv-2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: The built wheel includes the non-Python theme assets under <code>rtd/</code> (templates/css/js/fonts), not just <code>rtd/__init__.py</code></li>
+<li>Location: <code>pyproject.toml:8, 27-29; rtd/ directory</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: <code>packages = [{include = 'rtd'}]</code> (pyproject.toml:8) with poetry-core build backend (27-29); poetry-core includes package data under the included package directory. Not built/installed in this pass — status argued-only. <code>rtd/__init__.py</code> is empty (0 bytes) so importing the package has no side effects.</li>
+</ul>
+<h4 id="inv-3">INV-3<a class="headerlink" href="#inv-3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: The theme's asset references in <code>rtd/base.html</code>/<code>404.html</code> resolve to files present in the package (no dangling local asset paths)</li>
+<li>Location: <code>rtd/*.html; rtd/css/**</code></li>
+<li>Status: <strong>unverified</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Not checked exhaustively: HTML/CSS asset references were not scanned for missing files in this pass. Listed honestly as unverified; would be a cheap CI check.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  <div class="footer-notes">
+    
+    Version: <div id="mike-versions"></div>
+    <div class="footer-sep"></div>
+    <a href="https://github.com/pwwang/mkdocs-rtd" title="Open repository in GitHub">Github Repo</a>
+    <div class="footer-sep"></div>Built with <a href="https://www.mkdocs.org/">MkDocs</a> using theme <a href="https://github.com/pwwang/mkdocs-rtd">mkdocs-rtd</a>.
+  </div>
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/version-select.js"></script>
+      <script src="../assets/script.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
